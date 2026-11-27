@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ResolveAI.API/ResolveAI.API.csproj" />
+    <Project Path="src/ResolveAI.Application/ResolveAI.Application.csproj" />
+    <Project Path="src/ResolveAI.Domain/ResolveAI.Domain.csproj" />
+    <Project Path="src/ResolveAI.Infrastructure/ResolveAI.Infrastructure.csproj" />
+    <Project Path="src/ResolveAI.Worker/ResolveAI.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ResolveAI.IntegrationTests/ResolveAI.IntegrationTests.csproj" />
+    <Project Path="tests/ResolveAI.UnitTests/ResolveAI.UnitTests.csproj" />
+  </Folder>
+</Solution>
