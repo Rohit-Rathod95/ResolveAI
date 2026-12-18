@@ -1,34 +1,25 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ResolveAI.Application.DTOs.Organizations;
+using ResolveAI.Application.Interfaces.Security;
 using ResolveAI.Application.Interfaces.Services;
 
 namespace ResolveAI.API.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/organizations")]
 public class OrganizationsController : ControllerBase
 {
     private readonly IOrganizationService _service;
+    private readonly ICurrentUser _currentUser;
 
     public OrganizationsController(
-        IOrganizationService service)
+        IOrganizationService service,
+        ICurrentUser currentUser)
     {
         _service = service;
-    }
-
-    [HttpPost]
-    public async Task<ActionResult<OrganizationResponse>> Create(
-        CreateOrganizationRequest request,
-        CancellationToken cancellationToken)
-    {
-        var organization = await _service.CreateAsync(
-            request,
-            cancellationToken);
-
-        return CreatedAtAction(
-            nameof(GetById),
-            new { id = organization.Id },
-            organization);
+        _currentUser = currentUser;
     }
 
     [HttpGet("{id:guid}")]
@@ -36,6 +27,11 @@ public class OrganizationsController : ControllerBase
         Guid id,
         CancellationToken cancellationToken)
     {
+        if (id != _currentUser.OrganizationId)
+        {
+            return Forbid();
+        }
+
         var organization = await _service.GetByIdAsync(
             id,
             cancellationToken);
