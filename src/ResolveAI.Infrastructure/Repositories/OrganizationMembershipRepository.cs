@@ -87,4 +87,20 @@ public class OrganizationMembershipRepository
                      m.User.IsActive,
                 cancellationToken);
     }
+
+    public async Task<bool> IsActiveAdminAsync(
+    Guid organizationId,
+    Guid userId,
+    CancellationToken cancellationToken = default)
+{
+    return await _context.OrganizationMemberships
+        .AnyAsync(m =>
+            m.OrganizationId == organizationId &&
+            m.UserId == userId &&
+            m.IsActive &&
+            m.Role == UserRole.Admin &&
+            m.User.IsActive &&
+            m.Organization.Status == OrganizationStatus.Active,
+            cancellationToken);
+}
 }

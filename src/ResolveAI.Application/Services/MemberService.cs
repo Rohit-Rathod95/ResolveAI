@@ -196,25 +196,18 @@ private async Task EnsureActiveAdminAsync(
 {
     EnsureAdmin();
 
-    var user = await _users.GetByIdAsync(
-        _currentUser.UserId,
-        cancellationToken);
-
-    var membership = await _memberships.GetAsync(
+    var isActiveAdmin = await _memberships.IsActiveAdminAsync(
         _currentUser.OrganizationId,
         _currentUser.UserId,
         cancellationToken);
 
-    if (user is null ||
-        !user.IsActive ||
-        membership is null ||
-        !membership.IsActive ||
-        membership.Role != UserRole.Admin)
+    if (!isActiveAdmin)
     {
         throw new ForbiddenException(
             "Active administrator access is required.");
     }
 }
+
 public async Task<MemberResponse> ChangeRoleAsync(
     Guid membershipId,
     ChangeMemberRoleRequest request,

@@ -29,4 +29,9 @@ public interface IOrganizationMembershipRepository
     Task<int> CountActiveAdminsAsync(
         Guid organizationId,
         CancellationToken cancellationToken = default);
+
+    Task<bool> IsActiveAdminAsync(
+        Guid organizationId,
+        Guid userId,
+        CancellationToken cancellationToken = default);
 }
