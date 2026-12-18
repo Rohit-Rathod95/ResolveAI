@@ -16,4 +16,17 @@ public interface IOrganizationMembershipRepository
     Task AddAsync(
         OrganizationMembership membership,
         CancellationToken cancellationToken = default);
+
+    Task<OrganizationMembership?> GetByIdAsync(
+        Guid organizationId,
+        Guid membershipId,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<OrganizationMembership>> GetByOrganizationIdAsync(
+        Guid organizationId,
+        CancellationToken cancellationToken = default);
+
+    Task<int> CountActiveAdminsAsync(
+        Guid organizationId,
+        CancellationToken cancellationToken = default);
 }

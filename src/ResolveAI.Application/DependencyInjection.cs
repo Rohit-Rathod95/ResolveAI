@@ -15,6 +15,8 @@ public static class DependencyInjection
 
 
         services.AddScoped<IAuthService, AuthService>();
+
+        services.AddScoped<IMemberService, MemberService>();
         
         return services;
     }
