@@ -1,0 +1,18 @@
+using Microsoft.Extensions.DependencyInjection;
+using ResolveAI.Application.Interfaces.Services;
+using ResolveAI.Application.Services;
+
+namespace ResolveAI.Application;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddApplication(
+        this IServiceCollection services)
+    {
+        services.AddScoped<
+            IOrganizationService,
+            OrganizationService>();
+
+        return services;
+    }
+}

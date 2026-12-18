@@ -1,4 +1,4 @@
-@ResolveAI.API_HostAddress = http://localhost:5232
+@ResolveAI.API_HostAddress = http://localhost:5070
 
 GET {{ResolveAI.API_HostAddress}}/weatherforecast/
 Accept: application/json

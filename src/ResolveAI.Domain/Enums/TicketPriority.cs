@@ -1,10 +1,9 @@
-
 namespace ResolveAI.Domain.Enums;
 
 public enum TicketPriority
 {
-    Low,
-    Medium,
-    High,
-    Critical
+    Low = 1,
+    Medium = 2,
+    High = 3,
+    Critical = 4
 }

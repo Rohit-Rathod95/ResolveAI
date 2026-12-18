@@ -1,14 +1,19 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <ItemGroup>
-    <ProjectReference Include="..\ResolveAI.Application\ResolveAI.Application.csproj" />
-    <ProjectReference Include="..\ResolveAI.Domain\ResolveAI.Domain.csproj" />
-  </ItemGroup>
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.*" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ResolveAI.Domain\ResolveAI.Domain.csproj" />
+    <ProjectReference Include="..\ResolveAI.Application\ResolveAI.Application.csproj" />
+  </ItemGroup>
 
 </Project>
