@@ -62,6 +62,10 @@ services.AddScoped<
 
 services.AddScoped<ITicketRepository, TicketRepository>();
 
+services.AddScoped<
+    ITicketMessageRepository,
+    TicketMessageRepository>();
+
         return services;
     }
 }

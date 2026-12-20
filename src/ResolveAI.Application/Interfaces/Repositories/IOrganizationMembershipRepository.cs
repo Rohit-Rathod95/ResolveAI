@@ -39,4 +39,9 @@ public interface IOrganizationMembershipRepository
         Guid organizationId,
         Guid userId,
         CancellationToken cancellationToken = default);
+
+    Task<bool> IsActiveCustomerAsync(
+    Guid organizationId,
+    Guid userId,
+    CancellationToken cancellationToken = default);
 }
