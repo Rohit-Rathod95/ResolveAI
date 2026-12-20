@@ -8,6 +8,7 @@ using ResolveAI.Application.Interfaces;
 using ResolveAI.Application.Interfaces.Security;
 using ResolveAI.Infrastructure.Security;
 
+
 namespace ResolveAI.Infrastructure;
 
 public static class DependencyInjection
@@ -58,6 +59,8 @@ services.AddScoped<
 services.AddScoped<
     IJwtTokenService,
     JwtTokenService>();
+
+services.AddScoped<ITicketRepository, TicketRepository>();
 
         return services;
     }

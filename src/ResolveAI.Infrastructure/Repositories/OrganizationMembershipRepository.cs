@@ -103,4 +103,21 @@ public class OrganizationMembershipRepository
             m.Organization.Status == OrganizationStatus.Active,
             cancellationToken);
 }
+
+
+public async Task<bool> IsActiveAgentAsync(
+    Guid organizationId,
+    Guid userId,
+    CancellationToken cancellationToken = default)
+{
+    return await _context.OrganizationMemberships
+        .AnyAsync(m =>
+            m.OrganizationId == organizationId &&
+            m.UserId == userId &&
+            m.Role == UserRole.Agent &&
+            m.IsActive &&
+            m.User.IsActive &&
+            m.Organization.Status == OrganizationStatus.Active,
+            cancellationToken);
+}
 }
