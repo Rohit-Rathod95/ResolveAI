@@ -1,32 +1,24 @@
-# React + TypeScript + Vite
+# ResolveAI frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+ResolveAI is a role-aware customer support workspace built with React, TypeScript, Vite, Tailwind CSS, React Router, Axios, TanStack Query, React Hook Form, and Zod.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev
+npm run build
+npm run lint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The Vite development server proxies `/api` requests to `http://localhost:5070`. Set `VITE_API_BASE_URL` to override the API base URL when needed.
+
+## Integrated backend capabilities
+
+- Authentication: `POST /api/auth/login`, `POST /api/auth/register`, and `GET /api/auth/me`
+- Tickets: `GET` and `POST /api/tickets`, plus ticket detail, assignment, status, and priority endpoints
+- Conversations: paged `GET` and `POST /api/tickets/{ticketId}/messages`
+- Organization members: admin-authorized list/create, role change, activate, and deactivate endpoints under `/api/members`
+- Organization details: `GET /api/organizations/{id}` for the signed-in user's organization
+
+The UI follows the API's role checks, paged ticket query contract, numeric enum request bodies, message visibility rules, and ticket status transition rules. Organization and profile editing, password changes, uploads, realtime updates, and AI features are not exposed because the current backend has no corresponding endpoints.

@@ -46,6 +46,14 @@ export interface AssignTicketRequest {
   agentId: string;
 }
 
+export interface ChangeTicketStatusRequest {
+  status: number;
+}
+
+export interface ChangeTicketPriorityRequest {
+  priority: number;
+}
+
 export const TicketStatusValue = {
   Open: 1,
   InProgress: 2,

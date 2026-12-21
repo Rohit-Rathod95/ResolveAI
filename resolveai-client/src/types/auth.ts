@@ -29,4 +29,6 @@ export interface CurrentUser {
   organizationId: string;
   role: UserRole;
   isAuthenticated: boolean;
+  fullName?: string;
+  email?: string;
 }

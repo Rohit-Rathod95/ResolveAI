@@ -13,9 +13,13 @@ export const apiClient = axios.create({
 });
 
 apiClient.interceptors.request.use((config) => {
+  const isPublicEndpoint =
+    config.url?.endsWith('/auth/login') ||
+    config.url?.endsWith('/auth/register');
+
   const token = tokenStorage.get();
 
-  if (token) {
+  if (token && !isPublicEndpoint) {
     config.headers.Authorization = `Bearer ${token}`;
   }
 
@@ -28,14 +32,25 @@ apiClient.interceptors.response.use(
   (error) => {
     if (
       axios.isAxiosError(error) &&
-      error.response?.status === 401 &&
-      error.config?.headers.Authorization
+      error.response?.status === 401
     ) {
-      tokenStorage.clear();
 
-      window.dispatchEvent(
-        new Event('resolveai:unauthorized')
-      );
+      const currentToken = tokenStorage.get();
+
+      const requestToken =
+        error.config?.headers.Authorization;
+
+      if (
+        currentToken &&
+        requestToken === `Bearer ${currentToken}`
+      ) {
+
+        tokenStorage.clear();
+
+        window.dispatchEvent(
+          new Event('resolveai:unauthorized')
+        );
+      }
     }
 
     return Promise.reject(error);

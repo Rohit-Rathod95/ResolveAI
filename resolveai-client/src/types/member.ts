@@ -25,3 +25,7 @@ export interface CreateMemberRequest {
   password: string;
   role: number;
 }
+
+export interface ChangeMemberRoleRequest {
+  role: number;
+}
