@@ -4,7 +4,6 @@ using ResolveAI.Application.DTOs.Common;
 using ResolveAI.Application.DTOs.Tickets;
 using ResolveAI.Application.Exceptions;
 using ResolveAI.Application.Interfaces.Services;
-using ResolveAI.Domain.Exceptions;
 
 namespace ResolveAI.API.Controllers;
 
@@ -25,24 +24,13 @@ public class TicketsController : ControllerBase
         CreateTicketRequest request,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var ticket = await _ticketService.CreateAsync(
-                request, cancellationToken);
+        var ticket = await _ticketService.CreateAsync(
+            request, cancellationToken);
 
-            return CreatedAtAction(
-                nameof(GetById),
-                new { id = ticket.Id },
-                ticket);
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(new { message = ex.Message });
-        }
-        catch (DomainException ex)
-        {
-            return BadRequest(new { message = ex.Message });
-        }
+        return CreatedAtAction(
+            nameof(GetById),
+            new { id = ticket.Id },
+            ticket);
     }
 
     [HttpGet]
@@ -50,21 +38,10 @@ public class TicketsController : ControllerBase
         [FromQuery] TicketQueryRequest request,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var tickets = await _ticketService.GetAllAsync(
-                request, cancellationToken);
+        var tickets = await _ticketService.GetAllAsync(
+            request, cancellationToken);
 
-            return Ok(tickets);
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(new { message = ex.Message });
-        }
-        catch (ForbiddenException)
-        {
-            return Forbid();
-        }
+        return Ok(tickets);
     }
 
     [HttpGet("{id:guid}")]
@@ -77,10 +54,7 @@ public class TicketsController : ControllerBase
 
         if (ticket is null)
         {
-            return NotFound(new
-            {
-                message = "Ticket not found."
-            });
+            throw new NotFoundException("Ticket not found.");
         }
 
         return Ok(ticket);
@@ -93,33 +67,10 @@ public class TicketsController : ControllerBase
         AssignTicketRequest request,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var ticket = await _ticketService.AssignAsync(
-                id, request, cancellationToken);
+        var ticket = await _ticketService.AssignAsync(
+            id, request, cancellationToken);
 
-            return Ok(ticket);
-        }
-        catch (NotFoundException ex)
-        {
-            return NotFound(new { message = ex.Message });
-        }
-        catch (ForbiddenException)
-        {
-            return Forbid();
-        }
-        catch (ConflictException ex)
-        {
-            return Conflict(new { message = ex.Message });
-        }
-        catch (DomainException ex)
-        {
-            return Conflict(new { message = ex.Message });
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(new { message = ex.Message });
-        }
+        return Ok(ticket);
     }
 
     [Authorize(Policy = "SupportStaff")]
@@ -129,33 +80,10 @@ public class TicketsController : ControllerBase
         ChangeTicketStatusRequest request,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var ticket = await _ticketService.ChangeStatusAsync(
-                id, request, cancellationToken);
+        var ticket = await _ticketService.ChangeStatusAsync(
+            id, request, cancellationToken);
 
-            return Ok(ticket);
-        }
-        catch (NotFoundException ex)
-        {
-            return NotFound(new { message = ex.Message });
-        }
-        catch (ForbiddenException)
-        {
-            return Forbid();
-        }
-        catch (ConflictException ex)
-        {
-            return Conflict(new { message = ex.Message });
-        }
-        catch (DomainException ex)
-        {
-            return Conflict(new { message = ex.Message });
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(new { message = ex.Message });
-        }
+        return Ok(ticket);
     }
 
     [Authorize(Policy = "SupportStaff")]
@@ -165,32 +93,9 @@ public class TicketsController : ControllerBase
         ChangeTicketPriorityRequest request,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var ticket = await _ticketService.ChangePriorityAsync(
-                id, request, cancellationToken);
+        var ticket = await _ticketService.ChangePriorityAsync(
+            id, request, cancellationToken);
 
-            return Ok(ticket);
-        }
-        catch (NotFoundException ex)
-        {
-            return NotFound(new { message = ex.Message });
-        }
-        catch (ForbiddenException)
-        {
-            return Forbid();
-        }
-        catch (ConflictException ex)
-        {
-            return Conflict(new { message = ex.Message });
-        }
-        catch (DomainException ex)
-        {
-            return Conflict(new { message = ex.Message });
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(new { message = ex.Message });
-        }
+        return Ok(ticket);
     }
 }

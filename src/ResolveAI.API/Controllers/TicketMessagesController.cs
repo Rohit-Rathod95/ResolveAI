@@ -2,9 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ResolveAI.Application.DTOs.Common;
 using ResolveAI.Application.DTOs.TicketMessages;
-using ResolveAI.Application.Exceptions;
 using ResolveAI.Application.Interfaces.Services;
-using ResolveAI.Domain.Exceptions;
 
 namespace ResolveAI.API.Controllers;
 
@@ -27,41 +25,14 @@ public class TicketMessagesController : ControllerBase
         CreateTicketMessageRequest request,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var message = await _messageService.CreateAsync(
-                ticketId,
-                request,
-                cancellationToken);
+        var message = await _messageService.CreateAsync(
+            ticketId,
+            request,
+            cancellationToken);
 
-            return StatusCode(
-                StatusCodes.Status201Created,
-                message);
-        }
-        catch (NotFoundException ex)
-        {
-            return NotFound(new { message = ex.Message });
-        }
-        catch (ForbiddenException)
-        {
-            return Forbid();
-        }
-        catch (AuthenticationException)
-        {
-            return Unauthorized();
-        }
-        catch (ConflictException ex)
-        {
-            return Conflict(new { message = ex.Message });
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(new { message = ex.Message });
-        }
-        catch (DomainException ex)
-        {
-            return BadRequest(new { message = ex.Message });
-        }
+        return StatusCode(
+            StatusCodes.Status201Created,
+            message);
     }
 
     [HttpGet]
@@ -70,30 +41,11 @@ public class TicketMessagesController : ControllerBase
         [FromQuery] TicketMessageQueryRequest request,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var messages = await _messageService.GetAllAsync(
-                ticketId,
-                request,
-                cancellationToken);
+        var messages = await _messageService.GetAllAsync(
+            ticketId,
+            request,
+            cancellationToken);
 
-            return Ok(messages);
-        }
-        catch (NotFoundException ex)
-        {
-            return NotFound(new { message = ex.Message });
-        }
-        catch (ForbiddenException)
-        {
-            return Forbid();
-        }
-        catch (AuthenticationException)
-        {
-            return Unauthorized();
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(new { message = ex.Message });
-        }
+        return Ok(messages);
     }
 }

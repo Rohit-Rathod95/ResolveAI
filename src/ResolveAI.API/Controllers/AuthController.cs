@@ -1,9 +1,8 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ResolveAI.Application.DTOs.Auth;
-using ResolveAI.Application.Exceptions;
-using ResolveAI.Application.Interfaces.Services;
-using Microsoft.AspNetCore.Authorization;
 using ResolveAI.Application.Interfaces.Security;
+using ResolveAI.Application.Interfaces.Services;
 
 namespace ResolveAI.API.Controllers;
 
@@ -18,56 +17,44 @@ public class AuthController : ControllerBase
         _authService = authService;
     }
 
+    [AllowAnonymous]
     [HttpPost("register")]
     public async Task<ActionResult<AuthResponse>> Register(
         RegisterOrganizationRequest request,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var response =
-                await _authService.RegisterOrganizationAsync(
-                    request, cancellationToken);
+        var response = await _authService
+            .RegisterOrganizationAsync(
+                request, cancellationToken);
 
-            return StatusCode(
-                StatusCodes.Status201Created,
-                response);
-        }
-        catch (ConflictException ex)
-        {
-            return Conflict(new { message = ex.Message });
-        }
+        return StatusCode(
+            StatusCodes.Status201Created,
+            response);
     }
 
+    [AllowAnonymous]
     [HttpPost("login")]
     public async Task<ActionResult<AuthResponse>> Login(
         LoginRequest request,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var response = await _authService.LoginAsync(
-                request, cancellationToken);
+        var response = await _authService.LoginAsync(
+            request, cancellationToken);
 
-            return Ok(response);
-        }
-        catch (AuthenticationException ex)
-        {
-            return Unauthorized(new { message = ex.Message });
-        }
+        return Ok(response);
     }
 
     [Authorize]
-[HttpGet("me")]
-public IActionResult Me(
-    [FromServices] ICurrentUser currentUser)
-{
-    return Ok(new
+    [HttpGet("me")]
+    public IActionResult Me(
+        [FromServices] ICurrentUser currentUser)
     {
-        currentUser.UserId,
-        currentUser.OrganizationId,
-        currentUser.Role,
-        currentUser.IsAuthenticated
-    });
-}
+        return Ok(new
+        {
+            currentUser.UserId,
+            currentUser.OrganizationId,
+            currentUser.Role,
+            currentUser.IsAuthenticated
+        });
+    }
 }

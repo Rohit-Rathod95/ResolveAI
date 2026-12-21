@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ResolveAI.Application.DTOs.Organizations;
+using ResolveAI.Application.Exceptions;
 using ResolveAI.Application.Interfaces.Security;
 using ResolveAI.Application.Interfaces.Services;
 
@@ -11,14 +12,14 @@ namespace ResolveAI.API.Controllers;
 [Route("api/organizations")]
 public class OrganizationsController : ControllerBase
 {
-    private readonly IOrganizationService _service;
+    private readonly IOrganizationService _organizationService;
     private readonly ICurrentUser _currentUser;
 
     public OrganizationsController(
-        IOrganizationService service,
+        IOrganizationService organizationService,
         ICurrentUser currentUser)
     {
-        _service = service;
+        _organizationService = organizationService;
         _currentUser = currentUser;
     }
 
@@ -29,16 +30,17 @@ public class OrganizationsController : ControllerBase
     {
         if (id != _currentUser.OrganizationId)
         {
-            return Forbid();
+            throw new ForbiddenException(
+                "You cannot access this organization.");
         }
 
-        var organization = await _service.GetByIdAsync(
-            id,
-            cancellationToken);
+        var organization = await _organizationService
+            .GetByIdAsync(id, cancellationToken);
 
         if (organization is null)
         {
-            return NotFound();
+            throw new NotFoundException(
+                "Organization not found.");
         }
 
         return Ok(organization);

@@ -23,45 +23,23 @@ public class MembersController : ControllerBase
         CreateMemberRequest request,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var member = await _memberService.CreateAsync(
-                request, cancellationToken);
+        var member = await _memberService.CreateAsync(
+            request, cancellationToken);
 
-            return CreatedAtAction(
-                nameof(GetById),
-                new { id = member.MembershipId },
-                member);
-        }
-        catch (ConflictException ex)
-        {
-            return Conflict(new { message = ex.Message });
-        }
-        catch (ForbiddenException)
-        {
-            return Forbid();
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(new { message = ex.Message });
-        }
+        return CreatedAtAction(
+            nameof(GetById),
+            new { id = member.MembershipId },
+            member);
     }
 
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<MemberResponse>>> GetAll(
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var members = await _memberService.GetAllAsync(
-                cancellationToken);
+        var members = await _memberService.GetAllAsync(
+            cancellationToken);
 
-            return Ok(members);
-        }
-        catch (ForbiddenException)
-        {
-            return Forbid();
-        }
+        return Ok(members);
     }
 
     [HttpGet("{id:guid}")]
@@ -69,25 +47,15 @@ public class MembersController : ControllerBase
         Guid id,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var member = await _memberService.GetByIdAsync(
-                id, cancellationToken);
+        var member = await _memberService.GetByIdAsync(
+            id, cancellationToken);
 
-            if (member is null)
-            {
-                return NotFound(new
-                {
-                    message = "Member not found."
-                });
-            }
-
-            return Ok(member);
-        }
-        catch (ForbiddenException)
+        if (member is null)
         {
-            return Forbid();
+            throw new NotFoundException("Member not found.");
         }
+
+        return Ok(member);
     }
 
     [HttpPatch("{id:guid}/role")]
@@ -96,29 +64,10 @@ public class MembersController : ControllerBase
         ChangeMemberRoleRequest request,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var member = await _memberService.ChangeRoleAsync(
-                id, request, cancellationToken);
+        var member = await _memberService.ChangeRoleAsync(
+            id, request, cancellationToken);
 
-            return Ok(member);
-        }
-        catch (NotFoundException ex)
-        {
-            return NotFound(new { message = ex.Message });
-        }
-        catch (ForbiddenException)
-        {
-            return Forbid();
-        }
-        catch (ConflictException ex)
-        {
-            return Conflict(new { message = ex.Message });
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(new { message = ex.Message });
-        }
+        return Ok(member);
     }
 
     [HttpPatch("{id:guid}/deactivate")]
@@ -126,25 +75,10 @@ public class MembersController : ControllerBase
         Guid id,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            await _memberService.DeactivateAsync(
-                id, cancellationToken);
+        await _memberService.DeactivateAsync(
+            id, cancellationToken);
 
-            return NoContent();
-        }
-        catch (NotFoundException ex)
-        {
-            return NotFound(new { message = ex.Message });
-        }
-        catch (ForbiddenException)
-        {
-            return Forbid();
-        }
-        catch (ConflictException ex)
-        {
-            return Conflict(new { message = ex.Message });
-        }
+        return NoContent();
     }
 
     [HttpPatch("{id:guid}/activate")]
@@ -152,24 +86,9 @@ public class MembersController : ControllerBase
         Guid id,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            await _memberService.ActivateAsync(
-                id, cancellationToken);
+        await _memberService.ActivateAsync(
+            id, cancellationToken);
 
-            return NoContent();
-        }
-        catch (NotFoundException ex)
-        {
-            return NotFound(new { message = ex.Message });
-        }
-        catch (ForbiddenException)
-        {
-            return Forbid();
-        }
-        catch (ConflictException ex)
-        {
-            return Conflict(new { message = ex.Message });
-        }
+        return NoContent();
     }
 }
