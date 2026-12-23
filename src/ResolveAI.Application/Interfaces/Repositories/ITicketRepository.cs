@@ -23,4 +23,10 @@ public interface ITicketRepository
         UserRole role,
         TicketQueryRequest request,
         CancellationToken cancellationToken = default);
+
+
+    Task<Ticket?> GetReadOnlyByIdAsync(
+    Guid organizationId,
+    Guid ticketId,
+    CancellationToken cancellationToken = default);
 }

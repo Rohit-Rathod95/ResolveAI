@@ -29,6 +29,20 @@ public class TicketRepository : ITicketRepository
                 cancellationToken);
     }
 
+    public async Task<Ticket?> GetReadOnlyByIdAsync(
+        Guid organizationId,
+        Guid ticketId,
+        CancellationToken cancellationToken = default)
+    {
+        return await _context.Tickets
+            .AsNoTracking()
+            .FirstOrDefaultAsync(
+                ticket =>
+                    ticket.Id == ticketId
+                    && ticket.OrganizationId == organizationId,
+                cancellationToken);
+    }
+
     public async Task AddAsync(
         Ticket ticket,
         CancellationToken cancellationToken = default)

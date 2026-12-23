@@ -23,6 +23,10 @@ public static class DependencyInjection
         services.AddScoped<
     ITicketMessageService,
     TicketMessageService>();
+
+    services.AddScoped<
+    ITicketAnalysisService,
+    TicketAnalysisService>();
         
         return services;
     }
