@@ -24,6 +24,9 @@ public class AppDbContext : DbContext
     public DbSet<TicketMessage> TicketMessages
         => Set<TicketMessage>();
 
+    public DbSet<TicketAnalysis> TicketAnalyses
+    => Set<TicketAnalysis>();
+
     protected override void OnModelCreating(
         ModelBuilder modelBuilder)
     {

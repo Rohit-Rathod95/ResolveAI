@@ -60,5 +60,11 @@ public class TicketConfiguration
             t.OrganizationId,
             t.CreatedAt
         });
+
+        builder.HasAlternateKey(t => new
+{
+    t.Id,
+    t.OrganizationId
+});
     }
 }

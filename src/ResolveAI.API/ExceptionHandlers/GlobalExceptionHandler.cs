@@ -51,6 +51,11 @@ public sealed class GlobalExceptionHandler : IExceptionHandler
                 (StatusCodes.Status400BadRequest,
                  "Invalid request"),
 
+                AIProviderException => (
+    StatusCodes.Status503ServiceUnavailable,
+    "AI service unavailable"
+),
+
             _ =>
                 (StatusCodes.Status500InternalServerError,
                  "Internal server error")
